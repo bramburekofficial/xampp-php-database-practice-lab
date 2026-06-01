@@ -129,6 +129,31 @@ Commit je uložený krok práce. Pull request je žádost o kontrolu změn na Gi
 4. Přidej screenshot webu a screenshot z phpMyAdmin.
 5. Odpověz na teoretické otázky z docs/THEORY-CHECK.md.
 
+## Doporučený postup pro trainee
+
+1. Otevři README na GitHubu.
+2. Naklonuj nebo zkopíruj projekt do C:\xampp\htdocs\xampp-php-database-practice-lab.
+3. Spusť Apache a MySQL v XAMPP.
+4. Otevři http://localhost/xampp-php-database-practice-lab/.
+5. Přečti si lokální learning portal v browseru.
+6. Vytvoř branch feature/php-database-form.
+7. Projdi postupně issues 1-8.
+8. Otevři pull request se screenshoty a odpověďmi na teoretické otázky.
+
+## Co má mentor zkontrolovat zítra
+
+- Apache a MySQL běží.
+- Projekt je otevřený přes localhost.
+- Databáze je importovaná.
+- Formulář používá POST.
+- submit.php po trainee implementaci čte data z $_POST.
+- PHP validace funguje.
+- PDO připojení funguje.
+- Používá se prepared statement.
+- Data se zobrazí v phpMyAdmin.
+- config/db.php není commitnutý.
+- Trainee umí vysvětlit flow browser → PHP → DB.
+
 ## Pořadí cvičení
 
 1. Spusť XAMPP, Apache a MySQL.
