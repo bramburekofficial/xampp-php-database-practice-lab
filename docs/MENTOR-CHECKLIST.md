@@ -1,0 +1,24 @@
+# Mentor checklist
+
+- [ ] Trainee umí vysvětlit, co je XAMPP.
+- [ ] Trainee umí spustit Apache a MySQL.
+- [ ] Projekt běží přes localhost.
+- [ ] Trainee ví, proč PHP musí běžet přes server.
+- [ ] Trainee vytvořil/a databázi practice_form_db.
+- [ ] Trainee importoval/a schema.sql.
+- [ ] Tabulka inquiries existuje.
+- [ ] Formulář používá POST.
+- [ ] PHP načítá data z $_POST.
+- [ ] PHP kontroluje povinná pole.
+- [ ] PHP kontroluje e-mail.
+- [ ] PHP kontroluje consent checkbox.
+- [ ] PHP se připojuje k databázi přes PDO.
+- [ ] Data se ukládají do databáze.
+- [ ] Používá se prepared statement.
+- [ ] Při výpisu do HTML se používá htmlspecialchars.
+- [ ] config/db.php není v Gitu.
+- [ ] Záznam je vidět v phpMyAdmin.
+- [ ] Web má jednoduchý vlastní design.
+- [ ] Web je použitelný na mobilu.
+- [ ] PR obsahuje popis a screenshoty.
+- [ ] Trainee umí vysvětlit celý flow: browser → PHP → DB.
