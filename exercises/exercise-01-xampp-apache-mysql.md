@@ -17,10 +17,10 @@ Bez Apache se PHP soubor nezpracuje jako serverová stránka. Bez MySQL/MariaDB 
 
 ## Soubory, kterých se to týká
 
-- v tomto cvičení většinou neupravuješ soubory
 - README.md
 - docs/SETUP-XAMPP.md
 - pages/setup-xampp.php
+- v tomto cvičení většinou neupravuješ kód
 
 ## Kroky krok za krokem
 

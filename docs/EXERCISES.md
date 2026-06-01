@@ -34,10 +34,10 @@ Bez Apache se PHP soubor nezpracuje jako serverová stránka. Bez MySQL/MariaDB 
 
 ### Soubory, kterých se to týká
 
-- v tomto cvičení většinou neupravuješ soubory
 - README.md
 - docs/SETUP-XAMPP.md
 - pages/setup-xampp.php
+- v tomto cvičení většinou neupravuješ kód
 
 ### Kroky krok za krokem
 
@@ -81,6 +81,8 @@ Bez Apache se PHP soubor nezpracuje jako serverová stránka. Bez MySQL/MariaDB 
 - zeptá se, co dělá MySQL/MariaDB
 - nechá trainee otevřít localhost
 - zkontroluje, že trainee umí najít XAMPP log nebo Troubleshooting
+
+
 
 
 ## 2. Ověř, že PHP běží přes localhost
@@ -149,6 +151,8 @@ Když otevřeš PHP soubor dvojklikem, browser ho neumí správně zpracovat. PH
 - nechá trainee otevřít dvě různé stránky z navigace
 - zeptá se, co znamená localhost
 - zeptá se, proč PHP musí běžet přes server
+
+
 
 
 ## 3. Vytvoř databázi v phpMyAdmin
@@ -222,6 +226,8 @@ Formulářová data se nemají ztratit po obnovení stránky. Databáze je míst
 - ověří, že trainee ví, kde bude hledat uložené formuláře
 
 
+
+
 ## 4. Připrav HTML formulář s metodou POST
 
 ### Cíl
@@ -291,6 +297,8 @@ PHP v submit.php najde hodnoty podle name atributů. Pokud má formulář špatn
 - zeptá se, co bude v $_POST
 
 
+
+
 ## 5. Načti data z formuláře v PHP
 
 ### Cíl
@@ -304,9 +312,10 @@ PHP musí nejdřív bezpečně získat data z requestu. Teprve potom může rozh
 ### Co se naučíš
 
 - co je superglobální pole $_POST
-- jak číst hodnoty podle name atributů
-- proč používat trim
-- proč checkbox nemusí být v $_POST, když není zaškrtnutý
+- jak se input name atribut mapuje na klíč v $_POST
+- jaký je rozdíl mezi chybějícím polem a prázdnou hodnotou
+- proč nezaškrtnutý checkbox nemusí být v $_POST vůbec
+- jak si lokálně bezpečně zobrazit POST data při učení
 
 ### Soubory, kterých se to týká
 
@@ -317,26 +326,30 @@ PHP musí nejdřív bezpečně získat data z requestu. Teprve potom může rozh
 
 ### Kroky krok za krokem
 
-1. Otevři submit.php.
-2. Nejdřív ověř, že request method je POST.
-3. Načti name, email, phone, service a message z $_POST.
-4. Použij trim pro textové hodnoty.
-5. Consent načti opatrně, protože nezaškrtnutý checkbox nemusí přijít vůbec.
-6. Dočasně si můžeš vypsat bezpečný debug, ale před PR ho ukliď nebo vysvětli.
-7. Ještě nepřidávej INSERT do databáze.
+1. Otevři practice-form.php a podívej se na name atributy jednotlivých polí.
+2. Otevři submit.php a nejdřív ověř, že request method je POST.
+3. Načti name, email, phone, service a message z $_POST podle stejných názvů.
+4. Použij trim pro textové hodnoty, aby mezery na začátku a konci nedělaly zmatek.
+5. Consent načti opatrně, protože nezaškrtnutý checkbox nemusí přijít v $_POST vůbec.
+6. Rozlišuj chybějící pole a prázdnou hodnotu: chybějící pole není v poli $_POST, prázdná hodnota je typicky prázdný string.
+7. Pro lokální učení si můžeš dočasně vypsat POST data, ale výpis před PR odstraň nebo jasně označ jako debug.
+8. var_dump je užitečný jen lokálně při učení. Nenechávej ho jako finální uživatelský výstup.
+9. Ještě nepřidávej INSERT do databáze.
 
 ### Jak to otestovat
 
 - Odešli formulář s vyplněnými hodnotami.
 - Zkontroluj, že submit.php rozpozná POST request.
 - Ověř, že názvy v $_POST odpovídají name atributům z formuláře.
-- Zkus odeslat formulář bez consent a všimni si, jak se checkbox chová.
+- Zkus odeslat formulář bez consent a všimni si, že checkbox se může chovat jinak než textové pole.
+- Zkus zadat hodnotu s mezerami na začátku nebo konci a ověř, že ji trim připraví pro validaci.
 
 ### Kritéria hotovo
 
 - submit.php čte hodnoty z $_POST
 - textové hodnoty se ořezávají přes trim
 - kód nepadá, když consent chybí
+- trainee umí vysvětlit rozdíl mezi chybějícím polem a prázdnou hodnotou
 - zatím se nic neukládá do databáze
 
 ### Co má být v pull requestu
@@ -344,12 +357,15 @@ PHP musí nejdřív bezpečně získat data z requestu. Teprve potom může rozh
 - popis, jaká pole submit.php čte
 - vysvětlení, proč používáš trim
 - poznámka, jak řešíš nezaškrtnutý consent
+- potvrzení, že v PR nezůstal nechtěný var_dump výpis
 
 ### Časté chyby
 
 - překlep v klíči $_POST
 - použití id místo name
 - kód očekává consent vždy, i když checkbox není zaškrtnutý
+- trainee zamění prázdnou hodnotu za chybějící pole
+- var_dump zůstane ve finální verzi stránky
 - trainee začne ukládat do databáze před validací
 
 ### Jak to mentor ověří
@@ -357,7 +373,15 @@ PHP musí nejdřív bezpečně získat data z requestu. Teprve potom může rozh
 - porovná name atributy ve formuláři s klíči v $_POST
 - zeptá se, proč trim pomáhá
 - zkusí odeslat formulář bez consent
+- zeptá se na rozdíl mezi chybějícím polem a prázdným stringem
 - ověří, že ještě není hotový finální INSERT bez validace
+
+### Nápověda a pseudokód
+
+- Pseudokód: pokud request není POST, vrať uživatele na formulář.
+- Pseudokód: hodnotu čti z $_POST podle stejného názvu, jaký má pole ve formuláři.
+- Pseudokód: consent ber jako true jen tehdy, když dorazí očekávaná hodnota.
+
 
 
 ## 6. Přidej PHP validaci formuláře
@@ -373,10 +397,12 @@ HTML required a JavaScript jsou užitečné pro pohodlí, ale uživatel je můž
 ### Co se naučíš
 
 - jak vytvořit pole chyb
-- jak kontrolovat povinná pole
+- jak používat trim před kontrolou prázdných hodnot
+- jak kontrolovat required fields, tedy povinná pole
+- jak použít empty checks pro jednoduchou kontrolu prázdna
 - jak použít filter_var pro e-mail
-- proč validujeme consent na serveru
-- proč chyby vypisujeme bezpečně
+- proč validujeme consent checkbox na serveru
+- proč chyby vypisujeme bezpečně pomocí htmlspecialchars
 
 ### Soubory, kterých se to týká
 
@@ -388,40 +414,49 @@ HTML required a JavaScript jsou užitečné pro pohodlí, ale uživatel je můž
 
 ### Kroky krok za krokem
 
-1. V submit.php vytvoř pole pro chyby.
-2. Zkontroluj, že name není prázdné.
-3. Zkontroluj, že email není prázdný a má správný formát přes filter_var.
-4. Zkontroluj, že service není prázdné.
-5. Zkontroluj, že message není prázdná.
-6. Zkontroluj, že consent je zaškrtnutý.
-7. Pokud existují chyby, zobraz je uživateli bezpečně pomocí htmlspecialchars.
-8. Pokud chyby existují, nepokračuj k databázi.
+1. V submit.php vytvoř pole pro chyby, například errors.
+2. Před validací ořízni textové hodnoty pomocí trim.
+3. Zkontroluj povinná pole: name, email, service, message a consent.
+4. Pro každé povinné textové pole udělej empty check, tedy kontrolu, jestli po trim nezůstalo prázdné.
+5. E-mail zkontroluj pomocí filter_var a pravidla pro validaci e-mailu.
+6. Consent checkbox zkontroluj zvlášť, protože nezaškrtnutý checkbox nemusí v $_POST existovat.
+7. Každou chybu přidej do pole chyb jako krátkou českou zprávu.
+8. Pokud existují chyby, zobraz je uživateli bezpečně pomocí htmlspecialchars.
+9. Pokud chyby existují, nepokračuj k PDO ani INSERT části.
 
 ### Jak to otestovat
 
 - Odešli prázdný formulář.
 - Odešli formulář se špatným e-mailem.
 - Odešli formulář bez consent checkboxu.
+- Odešli formulář, kde je povinné pole vyplněné jen mezerami.
 - Odešli validní formulář a ověř, že projde k další části kódu.
+- Ověř, že nevalidní formulář nevytvoří žádný záznam v databázi.
 
 ### Kritéria hotovo
 
 - povinná pole se validují na serveru
-- e-mail se validuje přes PHP
+- trim se používá před kontrolou prázdných textů
+- e-mail se validuje přes filter_var
 - consent se validuje přes PHP
-- neplatná data se neukládají
+- chyby se sbírají do pole
 - chybové výpisy jsou bezpečné pro HTML
+- neplatná data se neukládají do DB
 
 ### Co má být v pull requestu
 
 - popis validačních pravidel
 - screenshot nebo popis testu s neplatnými daty
 - odpověď, proč nestačí HTML required
+- potvrzení, že invalidní formulář nevkládá řádek do DB
 
 ### Časté chyby
 
 - validace je jen v JavaScriptu
 - filter_var se nepoužije pro e-mail
+- trim chybí a mezery projdou jako hodnota
+- consent checkbox se nevaliduje
+- chyby se nesbírají do pole, ale kód se hned rozpadne na mnoho if bloků
 - chybový výpis nepoužívá htmlspecialchars
 - kód ukládá data i při chybách
 
@@ -430,7 +465,17 @@ HTML required a JavaScript jsou užitečné pro pohodlí, ale uživatel je můž
 - otestuje prázdný formulář
 - otestuje špatný e-mail
 - otestuje nezaškrtnutý consent
+- otestuje povinné pole vyplněné pouze mezerami
 - zkontroluje, že validace běží před databází
+- zkontroluje, že nevalidní formulář nevytvoří DB řádek
+
+### Nápověda a pseudokód
+
+- Pseudokód: vytvoř pole errors.
+- Pseudokód: pro každé povinné pole ověř, jestli po trim není prázdné.
+- Pseudokód: když errors není prázdné, vypiš chyby a nepokračuj k databázi.
+- Pseudokód: při výpisu chyb použij htmlspecialchars.
+
 
 
 ## 7. Připoj PHP k databázi přes PDO
@@ -445,11 +490,13 @@ PHP potřebuje bezpečný a opakovatelný způsob připojení k databázi. PDO j
 
 ### Co se naučíš
 
-- co je PDO
-- co je DSN
-- proč config/db.php není v Gitu
-- jak číst chybu připojení
-- proč připojení spouštíme až po validaci
+- co je PDO a proč ho používáme pro databázi
+- co znamená DSN, tedy připojovací řetězec s informací o hostu, databázi a charsetu
+- co znamená host, database, user a password
+- proč config/db.php ignoruje Git
+- jak poznat connection error
+- jak otestovat připojení bez vkládání dat
+- proč do repozitáře nepatří hesla ani produkční credentials
 
 ### Soubory, kterých se to týká
 
@@ -462,26 +509,32 @@ PHP potřebuje bezpečný a opakovatelný způsob připojení k databázi. PDO j
 ### Kroky krok za krokem
 
 1. Zkopíruj config/db.example.php jako config/db.php.
-2. V config/db.php zkontroluj host, database, user a password.
-3. Pro základní XAMPP bývá user root a password prázdný řetězec.
-4. Ověř, že MySQL běží.
-5. V submit.php načti config/db.php až po úspěšné validaci.
-6. Ověř, že proměnná s PDO připojením je dostupná pro další krok.
-7. Zkontroluj, že config/db.php není ve výstupu git status.
+2. V config/db.php zkontroluj host. V XAMPP je to obvykle localhost.
+3. Zkontroluj database. Pro tento projekt musí být practice_form_db.
+4. Zkontroluj user. V základním XAMPP to často bývá root.
+5. Zkontroluj password. V základním XAMPP často bývá prázdný řetězec.
+6. Podívej se na DSN. Je to text, který říká PDO, kam a jak se má připojit.
+7. Ověř, že MySQL běží a databáze practice_form_db existuje.
+8. V submit.php načti config/db.php až po úspěšné validaci.
+9. Připojení otestuj jen tím, že se skript dostane za require config/db.php bez chyby. Ještě nemusíš vkládat data.
+10. Zkontroluj, že config/db.php není ve výstupu git status.
 
 ### Jak to otestovat
 
 - Spusť formulář přes localhost.
-- Odešli validní data.
+- Odešli validní data tak, aby se kód dostal k připojení.
 - Pokud je připojení špatně, přečti chybovou hlášku a oprav config.
+- Zkus záměrně špatný název databáze jen lokálně a sleduj, jak vypadá connection error. Potom ho vrať zpět.
 - Spusť git status a ověř, že config/db.php není připravený ke commitu.
 
 ### Kritéria hotovo
 
 - config/db.php existuje lokálně
 - PDO se připojí k practice_form_db
-- config/db.php není commitnutý
+- trainee umí jednoduše vysvětlit DSN
 - trainee ví, co znamená host, database, user a password
+- config/db.php není commitnutý
+- připojení jde otestovat i bez INSERT dotazu
 
 ### Co má být v pull requestu
 
@@ -489,6 +542,7 @@ PHP potřebuje bezpečný a opakovatelný způsob připojení k databázi. PDO j
 - žádné reálné heslo v PR
 - potvrzení, že config/db.php není v Gitu
 - krátké vysvětlení, co je PDO
+- krátké vysvětlení, co je DSN
 
 ### Časté chyby
 
@@ -496,14 +550,25 @@ PHP potřebuje bezpečný a opakovatelný způsob připojení k databázi. PDO j
 - databáze se jmenuje jinak než practice_form_db
 - MySQL neběží
 - heslo neodpovídá lokálnímu XAMPP
+- trainee použije produkční credentials místo lokálního XAMPP
 - připojení se spouští i při neplatném formuláři
+- connection error se ignoruje a trainee hned řeší INSERT
 
 ### Jak to mentor ověří
 
 - zkontroluje .gitignore
 - zkontroluje git status
 - zeptá se na PDO a DSN
+- zeptá se na význam host, database, user a password
 - ověří, že připojení navazuje až po validaci
+- ověří, že trainee nepoužívá reálné nebo produkční heslo
+
+### Nápověda a pseudokód
+
+- Pseudokód: až po validaci načti config/db.php.
+- Pseudokód: když připojení selže, zobraz začátečnicky srozumitelnou zprávu a zkontroluj XAMPP.
+- Pseudokód: připojení testuj dřív, než začneš řešit INSERT.
+
 
 
 ## 8. Ulož poptávku do databáze
@@ -518,11 +583,14 @@ Toto je závěrečný flow celého projektu. Data projdou z browseru do PHP, PHP
 
 ### Co se naučíš
 
-- jak připravit INSERT
-- co je prepared statement
-- proč neskládáme SQL z dat uživatele
-- jak ověřit uložený řádek v phpMyAdmin
-- jak po úspěchu přesměrovat na thank-you.php
+- že INSERT se spouští až po úspěšné validaci
+- že se používá tabulka inquiries
+- které sloupce se vkládají: name, email, phone, service, message, consent
+- proč je prepared statement povinný
+- co dělá execute: spustí připravený dotaz s předanými hodnotami
+- jak otestovat úspěšný insert
+- jak otestovat, že nevalidní formulář nevytvoří řádek
+- jak zkontrolovat nový row v phpMyAdmin
 
 ### Soubory, kterých se to týká
 
@@ -536,41 +604,54 @@ Toto je závěrečný flow celého projektu. Data projdou z browseru do PHP, PHP
 ### Kroky krok za krokem
 
 1. Nejdřív ověř, že cvičení 1 až 7 fungují.
-2. V submit.php pokračuj jen tehdy, když validace nemá chyby.
-3. Připrav SQL INSERT pro sloupce name, email, phone, service, message a consent.
-4. Použij prepared statement.
-5. Předej do dotazu hodnoty z validovaného formuláře.
-6. Po úspěšném uložení přesměruj uživatele na thank-you.php.
-7. Otevři phpMyAdmin a najdi nový řádek v tabulce inquiries.
+2. V submit.php pokračuj k databázi jen tehdy, když pole chyb z validace je prázdné.
+3. Načti config/db.php, aby byl dostupný PDO objekt.
+4. Připrav INSERT pro tabulku inquiries.
+5. Vkládej sloupce name, email, phone, service, message a consent.
+6. Použij prepared statement. SQL dotaz neskládej pomocí spojování stringů s hodnotami od uživatele.
+7. Předej do dotazu hodnoty z validovaného formuláře.
+8. Použij execute k provedení připraveného dotazu s těmito hodnotami.
+9. Po úspěšném uložení přesměruj uživatele na thank-you.php.
+10. Otevři phpMyAdmin a najdi nový řádek v tabulce inquiries.
 
 ### Jak to otestovat
 
 - Odešli validní formulář.
 - Zkontroluj, že se otevře thank-you.php.
-- Otevři phpMyAdmin a tabulku inquiries.
-- Ověř, že nový řádek obsahuje správné hodnoty.
-- Zkus nevalidní formulář a ověř, že se neuloží.
+- Otevři phpMyAdmin, databázi practice_form_db a tabulku inquiries.
+- Ověř, že nový řádek obsahuje správné hodnoty ve sloupcích name, email, phone, service, message a consent.
+- Odešli nevalidní formulář, například bez e-mailu nebo bez consent.
+- Znovu zkontroluj phpMyAdmin a ověř, že nevalidní formulář nevytvořil nový řádek.
 
 ### Kritéria hotovo
 
-- validní formulář vytvoří nový řádek
+- validní formulář vytvoří nový řádek v inquiries
 - nevalidní formulář se neuloží
+- INSERT běží až po validaci
 - používá se prepared statement
+- execute se opravdu zavolá až s validovanými daty
 - po úspěchu se zobrazí thank-you.php
 - záznam je vidět v phpMyAdmin
+- config/db.php není commitnutý
 
 ### Co má být v pull requestu
 
 - screenshot lokálního formuláře
-- screenshot phpMyAdmin se záznamem
-- popis testu validního i nevalidního formuláře
+- screenshot phpMyAdmin se záznamem v tabulce inquiries
+- popis testu validního formuláře
+- popis testu nevalidního formuláře, který nesmí vytvořit row
 - odpověď, proč nepoužíváme ručně složené SQL
+- potvrzení, že config/db.php není v commitu
 
 ### Časté chyby
 
-- SQL se skládá přímo z hodnot uživatele
-- chybí execute
-- názvy sloupců nesedí s tabulkou
+- SQL typo v názvu tabulky nebo příkazu
+- wrong column name, například jiné jméno sloupce než ve schema.sql
+- forgot execute, tedy dotaz je připravený, ale nikdy se nespustí
+- forgot require config/db.php, takže není dostupné PDO připojení
+- trying to insert before validation, tedy vkládání běží i pro špatná data
+- using string concatenation instead of prepared statement
+- config/db.php committed by mistake
 - redirect proběhne před uložením
 - trainee nekontroluje záznam v phpMyAdmin
 
@@ -578,6 +659,17 @@ Toto je závěrečný flow celého projektu. Data projdou z browseru do PHP, PHP
 
 - odešle validní formulář
 - zkontroluje thank-you stránku
-- otevře phpMyAdmin a ověří nový řádek
+- otevře phpMyAdmin a ověří nový řádek v inquiries
+- odešle nevalidní formulář a ověří, že nový row nepřibyl
 - zkontroluje, že SQL používá prepared statement
+- zeptá se, co dělá execute
+- zkontroluje, že config/db.php není v Gitu
 - nechá trainee vysvětlit browser → PHP → DB flow
+
+### Nápověda a pseudokód
+
+- Pseudokód: pokud errors není prázdné, zobraz chyby a skonči.
+- Pseudokód: require config/db.php proveď až po úspěšné validaci.
+- Pseudokód: připrav INSERT s placeholdery, ne s hodnotami nalepenými do SQL stringu.
+- Pseudokód: execute dostane hodnoty z validovaného formuláře.
+- Pseudokód: po úspěchu použij redirect na thank-you.php.

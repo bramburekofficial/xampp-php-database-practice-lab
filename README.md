@@ -129,28 +129,33 @@ Commit je uložený krok práce. Pull request je žádost o kontrolu změn na Gi
 4. Přidej screenshot webu a screenshot z phpMyAdmin.
 5. Odpověz na teoretické otázky z docs/THEORY-CHECK.md.
 
-## Doporučený postup pro trainee
+## Doporučený postup zítra
 
-1. Otevři README na GitHubu.
-2. Naklonuj nebo zkopíruj projekt do C:\xampp\htdocs\xampp-php-database-practice-lab.
-3. Spusť Apache a MySQL v XAMPP.
-4. Otevři http://localhost/xampp-php-database-practice-lab/.
-5. Přečti si lokální learning portal v browseru.
-6. Vytvoř branch feature/php-database-form.
-7. Projdi postupně issues 1-8.
-8. Otevři pull request se screenshoty a odpověďmi na teoretické otázky.
+1. Spusť XAMPP.
+2. Spusť Apache a MySQL.
+3. Otevři lokální portal: http://localhost/xampp-php-database-practice-lab/.
+4. Přečti si Teorii a Flow formuláře.
+5. Importuj database/schema.sql v phpMyAdmin.
+6. Zkopíruj config/db.example.php na config/db.php.
+7. Vytvoř branch feature/php-database-form.
+8. Projdi postupně cvičení 1-8.
+9. Otevři pull request se screenshoty a odpověďmi na teoretické otázky.
 
-## Co má mentor zkontrolovat zítra
+## Co má mentor zkontrolovat
 
+- Projekt se otevře přes localhost.
 - Apache a MySQL běží.
-- Projekt je otevřený přes localhost.
-- Databáze je importovaná.
+- Databáze practice_form_db existuje.
+- Tabulka inquiries existuje.
 - Formulář používá POST.
-- submit.php po trainee implementaci čte data z $_POST.
-- PHP validace funguje.
-- PDO připojení funguje.
-- Používá se prepared statement.
-- Data se zobrazí v phpMyAdmin.
+- Trainee umí vysvětlit $_POST.
+- Trainee validuje povinná pole.
+- Trainee validuje e-mail.
+- Trainee kontroluje consent checkbox.
+- Trainee se připojuje přes PDO.
+- Trainee používá prepared statement.
+- Validní formulář vytvoří DB row.
+- Nevalidní formulář nevytvoří DB row.
 - config/db.php není commitnutý.
 - Trainee umí vysvětlit flow browser → PHP → DB.
 
