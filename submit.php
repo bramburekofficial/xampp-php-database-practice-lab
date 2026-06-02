@@ -1,4 +1,75 @@
 <?php
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') 
+            {
+                die('Neplatná metoda požadavku.');
+            }
+
+            $name = trim($_POST['name'] ?? '');
+            $email = trim($_POST['email'] ?? '');
+            $phone = trim($_POST['phone'] ?? '');
+            $service = trim($_POST['service'] ?? '');
+            $message = trim($_POST['message'] ?? '');
+
+            $consent = isset($_POST['consent']); 
+            $errors = [];
+
+            if ($name === '') 
+                {
+                    $errors[] = 'Jméno je povinné.';
+                }
+
+            if ($email === '') 
+                {
+                    $errors[] = 'E-mail je povinný.';
+                }
+
+            if ($message === '') 
+                {
+                    $errors[] = 'Zpráva je povinná.';
+                }
+
+            if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) 
+                {
+                    $errors[] = 'Neplatný formát e-mailu.';
+                }
+
+            if (!$consent) 
+                {
+                    $errors[] = 'Souhlas se zpracováním osobních údajů je povinný.';
+                }
+
+                if (!empty($errors)) 
+                {
+                    echo '<div class="error-messages"><ul>';
+
+                    foreach ($errors as $error) {
+                        echo '<li>' . htmlspecialchars($error) . '</li>';
+                    }
+
+                    echo '</ul></div>';
+                    exit;
+                }
+
+                require __DIR__ . '/config/db.php';
+
+                $stmt = $pdo->prepare
+                (
+                    'INSERT INTO inquiries (name, email, phone, service, message, consent)
+                    VALUES (:name, :email, :phone, :service, :message, :consent)'
+                );
+
+                $stmt->execute
+                ([
+                    'name' => $name,
+                    'email' => $email,
+                    'phone' => $phone,
+                    'service' => $service,
+                    'message' => $message,
+                    'consent' => $consent ? 1 : 0,
+                ]);
+
+                header('Location: thank-you.php');
+                exit;
 $pageTitle = 'submit.php starter | XAMPP PHP Database Practice Lab';
 require __DIR__ . '/includes/header.php';
 ?>
@@ -52,6 +123,11 @@ require __DIR__ . '/includes/header.php';
 
         <?php
         // TODO: Sem trainee doplní vlastní PHP validaci.
+
+            
+            
+            
+            
         // TODO: Sem trainee doplní připojení přes PDO.
         // TODO: Sem trainee doplní prepared statement pro INSERT.
         // POZOR: Tento starter neobsahuje finální implementaci záměrně.
